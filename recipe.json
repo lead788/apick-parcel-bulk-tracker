@@ -1,0 +1,81 @@
+{
+  "id": "apick-parcel-bulk-tracker",
+  "bin": "parcel-bulk-tracker",
+  "title": "택배 일괄 추적",
+  "description": "운송장번호 목록을 조회해 택배사·현재 상태·마지막 위치를 한 표로 만들고 배송 완료 건을 집계합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "운송장번호",
+    "alias": [
+      "tracking",
+      "송장번호"
+    ],
+    "normalize": "tracking"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/parcel_tracking_auto",
+      "params": {
+        "trackingNumber": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "택배사",
+      "path": [
+        "carrier.name"
+      ]
+    },
+    {
+      "name": "상태",
+      "path": [
+        "carrierStatus"
+      ]
+    },
+    {
+      "name": "마지막 위치",
+      "path": [
+        "lastEvent.location"
+      ]
+    },
+    {
+      "name": "마지막 시각",
+      "path": [
+        "lastEvent.time"
+      ]
+    },
+    {
+      "name": "이벤트 수",
+      "path": [
+        "events"
+      ],
+      "fmt": "count"
+    }
+  ],
+  "flags": [
+    {
+      "label": "배송 완료",
+      "when": [
+        {
+          "col": "상태",
+          "op": "contains",
+          "value": "완료"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "상태"
+    },
+    {
+      "type": "flagged",
+      "title": "배송 완료"
+    }
+  ]
+}

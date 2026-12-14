@@ -1,0 +1,25 @@
+{
+  "name": "apick-parcel-bulk-tracker",
+  "version": "1.0.0",
+  "description": "택배 일괄 추적 — 운송장번호 목록을 조회해 택배사·현재 상태·마지막 위치를 한 표로 만들고 배송 완료 건을 집계합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "parcel-bulk-tracker": "bin/parcel-bulk-tracker.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/parcel-bulk-tracker.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "logistics",
+    "csv"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
